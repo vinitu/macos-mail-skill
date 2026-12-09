@@ -14,13 +14,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The checks run on the developer's Mac (`make local-check`, which runs
+  # `make lint`) and are recorded in .ci/local-check.json. The shared workflow
+  # only checks that record against the sources, on ubuntu-latest.
   lint:
-    name: Lint & Test
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: make compile
-      - run: make test
+    name: Local check record
+    uses: vinitu/github-workflows/.github/workflows/workflow-verify-local-check.yml@v1.2.0
 
   calculate_tag:
     name: Compute next tag

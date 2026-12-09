@@ -20,7 +20,7 @@ This repo stores a skill for macOS Mail.app integration.
 - `AGENTS.md`: this file; rules for coding agents.
 - `SKILL.md`: the skill contract and usage instructions for agents.
 - `README.md`: public project overview and installation notes.
-- `Makefile`: targets `dictionary-mail`, `check`, `compile`, `test` (test-dictionary + test-smoke).
+- `Makefile`: targets `dictionary-mail`, `check`, `compile`, `test` (test-dictionary + test-smoke), `lint` (what CI used to run), `local-check`, `verify-local-check`.
 - `scripts/commands/`: public shell interface. All commands return JSON by default.
 - `scripts/commands/_lib/common.sh`: shared shell helpers, including `resolve_index` / `resolve_index_soft` and `resolve_attachments_or_error`.
 - `scripts/commands/_lib/emlx.sh`: maps an Envelope Index ROWID to the RFC Message-ID by reading the on-disk `.emlx`. This is what lets a `search.sh` id be used with the commands that take an id.
@@ -32,7 +32,8 @@ This repo stores a skill for macOS Mail.app integration.
 - `scripts/applescripts/account/`, `mailbox/`, `message/`, `signature/`, `viewer/`, `import/`, `url/`: internal AppleScript entrypoints.
 - `scripts/tests/dictionary_contract.sh`: contract test against Mail.app scripting dictionary.
 - `scripts/tests/smoke_mail.sh`: smoke test for the public command layer (skips when Mail.app is not available).
-- `.github/workflows/ci-pr.yml`, `ci-main.yml`: CI on PR and push to main.
+- `.github/workflows/ci-pr.yml`, `ci-main.yml`: CI on PR and push to main. They run no macOS job: they verify `.ci/local-check.json` with `vinitu/github-workflows` `workflow-verify-local-check.yml`.
+- `scripts/local-check/`: copies of the shared local check scripts from `vinitu/github-workflows` `local-check/`, at the tag the workflows use.
 
 ## Source of Truth
 
@@ -63,7 +64,8 @@ After making changes:
 - run `make check` to ensure Mail.app and `jq` are available;
 - run `make test` to run dictionary contract and smoke tests;
 - run `make compile` to compile all AppleScript files (syntax check);
-- update `SKILL.md` when command coverage changes.
+- update `SKILL.md` when command coverage changes;
+- before a PR, commit the change, run `make local-check` (it runs `make lint` and records the pass) and commit `.ci/local-check.json`. CI only verifies that record; if `main` moves under an open PR, merge it and run `make local-check` again.
 
 ## Editing Rules
 
