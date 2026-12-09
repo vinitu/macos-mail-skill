@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "result": "pass",
+  "command": "make lint",
+  "source_digest": "sha256:3731c35ae4613af6ab1dd826df144cd347f3963a0196511ef8e96cb3f795b117",
+  "tested_commit": "b7fc6b81ae0f8b88a4d78a5b74330903d7000986",
+  "checked_at": "2026-12-09T16:40:44Z",
+  "duration_seconds": 5,
+  "os": "macOS 27.2.1",
+  "arch": "arm64",
+  "log_sha256": "e569f5da1c391f9b0b9af993e20a71a4db65a3a1e8b342a00bf407e0f7402081"
+}
